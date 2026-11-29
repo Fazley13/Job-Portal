@@ -57,7 +57,11 @@ export const useAuth = () => {
 };
 
 // Set the base URL for all axios requests
-export const API_ORIGIN: string = (import.meta as any).env?.VITE_API_URL || 'http://localhost:8080';
+export const API_ORIGIN: string = (
+  (import.meta as any).env?.VITE_API_URL || 'http://localhost:8080'
+).replace(/\/+$/, '');
+
+axios.defaults.baseURL = `${API_ORIGIN}/api`;
 axios.defaults.baseURL = `${API_ORIGIN}/api`;
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
